@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot &amp; Cold</title>
+<style>
+  body { font-family: Verdana, sans-serif; background:#f2f2f2; color:#1f2a2e; text-align:center; padding:2rem 1rem; transition: background .4s; }
+  h1 { font-family: Georgia, serif; color:#a50f26; }
+  input { font-size:1.2rem; width:6rem; padding:.4rem; text-align:center; }
+  button { font-size:1rem; padding:.5rem 1rem; background:#a50f26; color:#fff; border:0; border-radius:6px; cursor:pointer; }
+  #msg { font-size:1.3rem; min-height:2rem; margin:1rem 0; }
+  #log { list-style:none; padding:0; }
+  a { color:#151515; }
+</style>
+</head>
+<body>
+<h1>Hot &amp; Cold</h1>
+<p>I'm thinking of a number from 1 to 100. Each guess tells you how warm you are.</p>
+<input id="guess" type="number" min="1" max="100" aria-label="Your guess">
+<button id="go">Guess</button>
+<button id="again" style="display:none;background:#151515">Play again</button>
+<p id="msg"></p>
+<p>Guesses: <span id="count">0</span></p>
+<ul id="log"></ul>
+<p><a href="scratch.html">Back to scratch page</a></p>
+<script>
+let target, count;
+const msg = document.getElementById('msg'), log = document.getElementById('log');
+const input = document.getElementById('guess'), again = document.getElementById('again');
+
+function start() {
+  target = Math.floor(Math.random() * 100) + 1;
+  count = 0;
+  document.getElementById('count').textContent = 0;
+  log.innerHTML = ''; msg.textContent = 'Make your first guess.';
+  document.body.style.background = '#f2f2f2';
+  again.style.display = 'none'; input.value = ''; input.disabled = false;
+}
+function guess() {
+  const g = parseInt(input.value, 10);
+  if (isNaN(g) || g < 1 || g > 100) { msg.textContent = 'Enter a whole number from 1 to 100.'; return; }
+  count++; document.getElementById('count').textContent = count;
+  const d = Math.abs(g - target);
+  let label, color;
+  if (d === 0) { label = 'Correct! You got it in ' + count + ' guesses.'; color = '#c8e6c9'; input.disabled = true; again.style.display = 'inline-block'; }
+  else if (d <= 5) { label = 'Burning hot!'; color = '#ffcdd2'; }
+  else if (d <= 15) { label = 'Warm'; color = '#ffe0b2'; }
+  else if (d <= 30) { label = 'Cool'; color = '#e1f5fe'; }
+  else { label = 'Ice cold'; color = '#bbdefb'; }
+  msg.textContent = label;
+  document.body.style.background = color;
+  const li = document.createElement('li');
+  li.textContent = g + ' (' + (g < target ? 'too low' : g > target ? 'too high' : 'correct') + ')';
+  log.prepend(li);
+  input.value = ''; input.focus();
+}
+document.getElementById('go').onclick = guess;
+input.addEventListener('keydown', e => { if (e.key === 'Enter') guess(); });
+again.onclick = start;
+start();
+</script>
+</body>
+</html>

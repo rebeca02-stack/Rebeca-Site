@@ -1,0 +1,36 @@
+body {
+  background-color: #f2f2f2;
+  color: #1a1a1a;
+  font-family: Verdana, Geneva, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+}
+h1, h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #a50f26;
+}
+a { color: #a50f26; }
+.banner {
+  background-color: #151515;
+  color: #ffffff;
+  padding: 2rem 1.5rem;
+}
+.banner h1 { color: #ffffff; margin: 0; }
+.banner a.light { color: #ffffff; }
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.box {
+  background-color: #ffffff;
+  border-left: 6px solid #c8102e;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+img { max-width: 100%; height: auto; }
+.embed { max-width: 100%; margin: 1rem 0; }
+.embed iframe { max-width: 100%; }
+.video { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; margin: 1rem 0; }
+.video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.tableau { border: 0; }
